@@ -41,4 +41,49 @@ public class QuantityMeasurementAppTest {
         QuantityMeasurementApp.Feet feet2= feet1;
         assertTrue(feet1.equals(feet2));
     }
+
+    @Test
+    public void testInchesEquality_SameValue() {
+
+        assertTrue(
+                QuantityMeasurementApp.demonstrateInchesEquality(1.0, 1.0)
+        );
+    }
+
+    @Test
+    public void testInchesEquality_DifferentValue() {
+
+        assertFalse(
+                QuantityMeasurementApp.demonstrateInchesEquality(1.0, 2.0)
+        );
+    }
+
+    @Test
+    public void testInchesEquality_NullComparison() {
+
+        QuantityMeasurementApp.Inches inches =
+                new QuantityMeasurementApp.Inches(1.0);
+
+        assertFalse(inches.equals(null));
+    }
+
+    @Test
+    public void testInchesEquality_NonNumericInput() {
+
+        QuantityMeasurementApp.Inches inches =
+                new QuantityMeasurementApp.Inches(1.0);
+
+        String value = "ABC";
+
+        assertFalse(inches.equals(value));
+    }
+
+    @Test
+    public void testInchesEquality_SameReference() {
+
+        QuantityMeasurementApp.Inches inches =
+                new QuantityMeasurementApp.Inches(1.0);
+
+        assertTrue(inches.equals(inches));
+    }
 }
